@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Évaluation finale — Fiscalité de l'assurance vie, niveau 1</title>
+<style>
+
+:root{--prune:#8C1E70;--prune-fonce:#5E1349;--prune-clair:#F4E6EE;--accent:#C77BAA;
+ --vert:#283C28;--gris:#3C3C3C;--gris-moyen:#8A7A85;--filet:#E8DCE5;--creme:#FAF6F8;
+ --ok:#2F7A4F;--ko:#B23B3B;--amb:#B5852A;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--gris);
+ font-family:"Nunito","Segoe UI",Helvetica,Arial,sans-serif;font-size:16px;line-height:1.62}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px 60px}
+header.bandeau{background:var(--prune-fonce);color:#fff;padding:18px 0;border-bottom:4px solid var(--accent)}
+header.bandeau .wrap{padding-bottom:0}
+.chapitre{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:#EAD3E3}
+.chapitre span{color:var(--accent);margin:0 6px}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:27px;line-height:1.25;margin:8px 0 4px;color:#fff}
+.sous{color:#EAD3E3;font-size:14.5px;margin:0}
+h2{font-family:Georgia,"Times New Roman",serif;font-size:20px;color:var(--prune-fonce);
+ margin:34px 0 0;padding-bottom:8px;border-bottom:2px solid var(--filet)}
+h2 .num{color:var(--accent);margin-right:8px}
+h3{font-size:15px;color:var(--vert);margin:20px 0 8px;letter-spacing:.02em}
+.carte{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:20px 22px;margin:18px 0;
+ box-shadow:0 1px 2px rgba(94,19,73,.05)}
+.enc{background:var(--prune-clair);border-left:5px solid var(--prune);padding:14px 18px;
+ border-radius:0 8px 8px 0;margin:18px 0;font-size:15.2px}
+.enc .t{display:block;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;
+ font-weight:800;color:var(--prune-fonce);margin-bottom:6px}
+.enc.al{background:#FBF4F4;border-left-color:var(--ko)}.enc.al .t{color:var(--ko)}
+.enc.ci{background:#FCF8F0;border-left-color:var(--amb)}.enc.ci .t{color:#8A6418}
+.situ{background:#FCF9FB;border:1px dashed var(--filet);border-radius:8px;padding:16px 18px;margin:16px 0;font-size:15.2px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.duo>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:15px 17px;font-size:14.8px}
+.duo .h{font-weight:800;color:var(--prune-fonce);margin-bottom:7px;font-size:14.5px}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:16px 0}
+.tri>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:14px 15px;font-size:14.3px}
+.quad{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+.quad>div{background:#fff;border:1px solid var(--filet);border-radius:9px;padding:12px 13px;font-size:13.6px}
+.quad .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13px;
+ text-transform:uppercase;letter-spacing:.04em}
+.tri .h{font-weight:800;color:var(--prune-fonce);margin-bottom:6px;font-size:13.5px;
+ text-transform:uppercase;letter-spacing:.05em}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:14.8px;background:#fff}
+th,td{border:1px solid var(--filet);padding:9px 12px;text-align:left}
+thead th{background:var(--prune-clair);color:var(--prune-fonce);font-size:13.5px}
+tbody th{font-weight:600;color:var(--gris)}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.tot td,tr.tot th{background:#FBF3F8;font-weight:800;color:var(--prune-fonce)}
+.dl{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;text-decoration:none;
+ padding:11px 20px;border-radius:8px;font-weight:700;font-size:15px;margin:20px 0 4px}
+.dl:hover{background:var(--prune-fonce)}
+ol.q{padding-left:0;list-style:none;counter-reset:q}
+ol.q>li{margin:16px 0;padding-left:38px;position:relative}
+ol.q>li::before{counter-increment:q;content:counter(q);position:absolute;left:0;top:1px;
+ width:26px;height:26px;border-radius:50%;background:var(--prune-clair);color:var(--prune-fonce);
+ font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center}
+b,strong{color:var(--vert)}
+footer{text-align:center;font-size:12.5px;color:var(--gris-moyen);padding:26px 18px 12px;
+ border-top:1px solid var(--filet);margin-top:44px}
+@media(max-width:860px){.quad{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){.duo,.tri,.quad{grid-template-columns:1fr}h1{font-size:22px}}
+@media print{body{background:#fff}.dl{display:none}header.bandeau{background:#5E1349 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+
+.champ{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:11px 0;
+ padding:11px 13px;background:#FCF9FB;border:1px solid var(--filet);border-radius:9px}
+.champ .lb{flex:1 1 340px;font-size:15px}
+.champ .pts{font-size:12px;color:var(--gris-moyen);white-space:nowrap}
+input.num,select.ch{font-family:inherit;font-size:15px;padding:9px 12px;border:1.5px solid var(--filet);
+ border-radius:8px;background:#fff;color:var(--gris);min-width:210px}
+input.num{min-width:150px;text-align:right;font-variant-numeric:tabular-nums}
+input.num:focus,select.ch:focus{outline:none;border-color:var(--prune)}
+input.num:disabled,select.ch:disabled{background:#F1EBEF;color:var(--gris-moyen);cursor:not-allowed}
+.champ.just{border-color:#BFE0CC;background:#F3FAF5}
+.champ.faux{border-color:#EFC9C9;background:#FDF5F5}
+.verdict{font-weight:800;font-size:13px;white-space:nowrap}
+.verdict.ok{color:var(--ok)}.verdict.ko{color:var(--ko)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--prune);color:#fff;border:0;
+ padding:12px 22px;border-radius:8px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.btn:hover{background:var(--prune-fonce)}
+.btn:disabled{background:#C9B7C3;cursor:not-allowed}
+.btn.sec{background:#fff;color:var(--prune-fonce);border:1.5px solid var(--filet)}
+.btn.sec:hover{background:var(--prune-clair)}
+.barre{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:16px}
+.fige{display:inline-block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;font-weight:800;
+ color:var(--prune-fonce);background:var(--prune-clair);padding:6px 11px;border-radius:20px}
+.corr{display:none;margin-top:16px}.corr.on{display:block}
+.score{display:flex;flex-wrap:wrap;gap:18px;align-items:baseline;
+ background:var(--prune-fonce);color:#fff;border-radius:10px;padding:18px 22px;margin:18px 0}
+.score .gros{font-family:Georgia,serif;font-size:32px;font-weight:700;color:#fff}
+.score .lib{font-size:14px;color:#EAD3E3}
+.opt{display:block;background:#fff;border:1.5px solid var(--filet);border-radius:9px;
+ padding:11px 14px;margin:8px 0;font-size:15px;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt input{margin-right:10px}
+.opt.sel{border-color:var(--prune);background:var(--prune-clair)}
+.opt.bonne{border-color:var(--ok);background:#F3FAF5}
+.opt.mauvaise{border-color:var(--ko);background:#FDF5F5}
+.opt.verrou{cursor:not-allowed}
+.qbloc{background:#fff;border:1px solid var(--filet);border-radius:10px;padding:18px 20px;margin:16px 0}
+.qnum{font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;font-weight:800;color:var(--accent)}
+.qth{display:inline-block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;font-weight:800;
+ color:var(--prune-fonce);background:var(--prune-clair);padding:4px 9px;border-radius:20px;margin-left:8px}
+.qen{font-size:16.5px;font-weight:700;color:var(--vert);margin:8px 0 4px}
+.multi{font-size:12.5px;color:var(--gris-moyen);font-style:italic;margin-bottom:6px}
+.prog{height:8px;background:var(--filet);border-radius:20px;overflow:hidden;margin:14px 0 4px}
+.prog i{display:block;height:100%;background:var(--prune);width:0;transition:width .25s}
+.sticky{position:sticky;bottom:0;background:var(--creme);padding:12px 0;border-top:1px solid var(--filet)}
+.redac{width:100%;font-family:inherit;font-size:15px;line-height:1.6;padding:12px 14px;
+ border:1.5px solid var(--filet);border-radius:9px;background:#fff;color:var(--gris);resize:vertical}
+.redac:focus{outline:none;border-color:var(--prune)}
+.redac:disabled{background:#F1EBEF;color:var(--gris-moyen)}
+.cpt{font-size:12.5px;color:var(--gris-moyen);margin-top:5px}
+.sticky{position:sticky;bottom:0}
+#voile{position:fixed;inset:0;background:rgba(94,19,73,.93);z-index:99;
+ display:flex;align-items:center;justify-content:center;padding:20px}
+#voile .ident{background:var(--creme);border-radius:14px;padding:26px 28px;max-width:520px;width:100%}
+#voile .champ{background:#fff}
+@media print{.btn,.sticky,#voile{display:none}}
+
+</style></head>
+<body>
+<header class="bandeau"><div class="wrap">
+ <div class="chapitre">Fiscalité de l'assurance vie · Niveau 1 <span>/</span> Évaluation finale</div><h1>Évaluation finale du parcours</h1><p class="sous">24 questions · 5 thèmes, un par module · seuil de réussite 70 % · bilan téléchargeable</p>
+</div></header>
+<div class="wrap">
+
+<div class="carte">
+<div class="enc"><span class="t">AVANT DE COMMENCER</span>24 questions sur l'ensemble du module, réparties en trois thèmes.  Le seuil de réussite est fixé à <b>70 %</b>, soit 17 bonnes réponses sur 24. La validation n'est possible qu'une fois toutes les questions traitées ; ensuite, vos réponses sont figées et la correction s'affiche.</div>
+<div class="enc ci"><span class="t">CE QUE VOUS OBTIENDREZ</span>À la validation, un <b>BILAN</b> se télécharge : score global, résultat par thème et détail question par question, avec la bonne réponse et son explication. C'est ce document qui atteste de votre passage.</div>
+</div>
+
+<div class="prog"><i id="jauge"></i></div>
+<p style="font-size:13px;color:var(--gris-moyen);margin:0 0 6px" id="compteur">0 question traitée sur 24</p>
+
+<div id="questions"></div>
+<div id="resultat"></div>
+
+<div class="barre sticky">
+ <button class="btn" id="valider" disabled>Valider le QCM et télécharger le bilan</button>
+ <span id="etatBtn" style="font-size:13px;color:var(--gris-moyen)">Répondez aux 24 questions pour pouvoir valider.</span>
+</div>
+
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div>
+<script>
+/* ---------- blocage du copier-coller ---------- */
+['copy','cut','paste','contextmenu','dragstart','selectstart'].forEach(ev=>
+  document.addEventListener(ev, e=>e.preventDefault()));
+document.addEventListener('keydown', e=>{
+  if((e.ctrlKey||e.metaKey) && ['c','x','v','u','s','p','a'].includes(e.key.toLowerCase())) e.preventDefault();
+});
+const CODE = "fiscalite_AV_evaluation";
+const BANDEAU = "Fiscalité de l'assurance vie · Niveau 1 / Évaluation finale";
+const TITRE_BILAN = "Bilan de l'évaluation finale — Fiscalité de l'assurance vie, niveau 1";
+const THEMES = {
+ "M1": "Assiette et deux étages",
+ "M2": "Rachats avant 8 ans",
+ "M3": "Rachats après 8 ans",
+ "M4": "Transmission par décès",
+ "M5": "Choisir le bon support"
+};
+const Q = [
+ {
+  "th": "M1",
+  "en": "Un contrat vaut 47 000 € pour 38 000 € de primes versées. Le client le rachète en totalité. Sur quelle assiette la fiscalité se calcule-t-elle ?",
+  "op": [
+   "9 000 €",
+   "47 000 €",
+   "38 000 €",
+   "23 500 €"
+  ],
+  "c": 0,
+  "ex": "Le capital versé n'est jamais fiscalisé : l'assiette est la seule plus-value, 47 000 − 38 000 = 9 000 €. La valeur du contrat est une photographie, pas une base imposable.",
+  "rf": "CGI art. 125-0 A"
+ },
+ {
+  "th": "M1",
+  "en": "À quel moment chaque prélèvement intervient-il ?",
+  "multi": true,
+  "op": [
+   "Les prélèvements sociaux sont retenus chaque année sur les intérêts du fonds en euros",
+   "Les prélèvements sociaux des unités de compte sont retenus au rachat",
+   "L'impôt sur le revenu est dû à chaque date anniversaire du contrat",
+   "L'impôt sur le revenu ne se déclenche qu'au rachat"
+  ],
+  "c": [
+   0,
+   1,
+   3
+  ],
+  "ex": "Le fonds en euros supporte les prélèvements sociaux au fil de l'eau, les unités de compte au rachat. L'impôt sur le revenu, lui, ne se déclenche jamais sans rachat : un contrat qui dort n'en supporte pas.",
+  "rf": "CSS art. L. 136-7 · CGI art. 125-0 A"
+ },
+ {
+  "th": "M1",
+  "en": "Un client vous parle de « PFL ». Que recouvre ce terme ?",
+  "op": [
+   "Le prélèvement forfaitaire libératoire, régime applicable à tous les contrats de plus de huit ans",
+   "Le prélèvement forfaitaire libératoire, régime des versements antérieurs au 27 septembre 2017",
+   "Un synonyme commercial du prélèvement forfaitaire unique",
+   "Le plafond de versement au-delà duquel le taux réduit est perdu"
+  ],
+  "c": 1,
+  "ex": "Le PFL a précédé le PFU. Il subsiste sur les primes versées jusqu'au 26 septembre 2017 : sur un contrat ancien, les deux régimes peuvent donc coexister selon la date de chaque versement.",
+  "rf": "CGI art. 125-0 A · loi de finances 2018"
+ },
+ {
+  "th": "M1",
+  "en": "De quoi les 17,2 % de prélèvements sociaux se composent-ils ?",
+  "op": [
+   "CSG 12,8 % et CRDS 4,4 %",
+   "CSG 9,2 % et prélèvement de solidarité 8 %",
+   "CSG 9,2 %, CRDS 0,5 % et prélèvement de solidarité 7,5 %",
+   "Un taux unique, sans décomposition"
+  ],
+  "c": 2,
+  "ex": "Cette décomposition sert à répondre au client sans être pris de court, et à ne pas confondre le taux applicable à l'assurance vie, maintenu à 17,2 %, avec celui de droit commun sur les autres revenus du capital, porté à 18,6 % depuis le 1er janvier 2026.",
+  "rf": "CSS art. L. 136-1 à L. 245-16"
+ },
+ {
+  "th": "M2",
+  "en": "Contrat de six ans : 45 000 € de primes, valeur 54 000 €. Le client retire 18 000 €. Quelle somme perçoit-il, une fois la fiscalité prélevée ?",
+  "op": [
+   "18 000 €",
+   "12 600 €",
+   "15 300 €",
+   "17 100 €"
+  ],
+  "c": 3,
+  "ex": "Deux étapes. La part imposable vaut 18 000 × (9 000 / 54 000) = 3 000 €. Le prélèvement forfaitaire unique s'y applique à 30 %, soit 900 €. Le client perçoit donc 17 100 € : la fiscalité représente 5 % du retrait, et non 30 %.",
+  "rf": "BOFiP BOI-RPPM-RCM-20-10-20-50 · CGI art. 200 A",
+  "pc": "epargne_pfu_taux_ir, epargne_ps_taux_assurance_vie"
+ },
+ {
+  "th": "M2",
+  "en": "S'il avait soldé ce même contrat au lieu de n'en retirer que 18 000 €, quel aurait été le coût fiscal de l'opération ?",
+  "op": [
+   "2 700 €",
+   "16 200 €",
+   "900 €",
+   "1 350 €"
+  ],
+  "c": 0,
+  "ex": "Un rachat total porte sur l'intégralité des plus-values acquises : 9 000 × 30 % = 2 700 €. Trois fois plus qu'un rachat partiel du montant utile, et six ans d'antériorité détruits par la même occasion.",
+  "rf": "CGI art. 125-0 A et 200 A"
+ },
+ {
+  "th": "M2",
+  "en": "Un client a été mis à la retraite à l'initiative de son employeur. Cela ouvre-t-il droit à l'exonération d'impôt sur le revenu sur un rachat ?",
+  "op": [
+   "Oui : la mise à la retraite par l'employeur figure parmi les cas d'exonération",
+   "Non : seul le licenciement ouvre ce droit",
+   "Oui, mais seulement après huit ans de contrat",
+   "Non : le départ en retraite est toujours volontaire"
+  ],
+  "c": 0,
+  "ex": "Quatre situations ouvrent l'exonération : licenciement, mise à la retraite anticipée à l'initiative de l'employeur, invalidité de 2ᵉ ou 3ᵉ catégorie, liquidation judiciaire. Les prélèvements sociaux restent dus, sauf dans le cas de l'invalidité.",
+  "rf": "CGI art. 125-0 A, I, 2e alinéa · BOFiP BOI-RPPM-RCM-10-10-80"
+ },
+ {
+  "th": "M2",
+  "en": "Un client détenant un contrat de sept ans valant 60 000 € a besoin de 12 000 €. Que lui proposez-vous ?",
+  "op": [
+   "Un rachat total, plus simple à traiter",
+   "Attendre un an, aucun rachat n'étant possible avant huit ans",
+   "Un rachat partiel, qui laisse le contrat vivre et préserve son antériorité",
+   "Une avance sur contrat, seule opération non fiscalisée"
+  ],
+  "c": 2,
+  "ex": "Le rachat partiel ne prélève que la quote-part de gains contenue dans le retrait, et le compteur des huit ans continue de courir. Solder un contrat pour retirer un cinquième de sa valeur détruirait sept ans d'ancienneté.",
+  "rf": "CGI art. 125-0 A"
+ },
+ {
+  "th": "M2",
+  "ouverte": true,
+  "en": "Un client de 35 ans souhaite racheter la totalité de son contrat, ouvert il y a six ans, pour financer l'achat d'un véhicule. Que lui proposez-vous, et comment lui présentez-vous le chiffrage ?",
+  "modele": "Le premier réflexe est de vérifier le montant dont il a réellement besoin : un rachat total n'est presque jamais nécessaire. Un rachat partiel du montant utile laisse le contrat ouvert et préserve six ans d'antériorité, qui ne se rachètent pas. Le chiffrage se fait en deux temps : d'abord isoler la part imposable du retrait par la formule de prorata — montant du rachat multiplié par le rapport des gains à la valeur du contrat — puis appliquer les 30 % du prélèvement forfaitaire unique à cette seule part. Il faut lui montrer que l'essentiel du retrait est du capital, jamais fiscalisé, et lui indiquer ce qu'il percevra net. Enfin, lui rappeler que dans deux ans le contrat ouvrira un abattement annuel et un taux réduit : si l'achat peut être décalé ou fractionné, l'économie mérite d'être chiffrée.",
+  "grille": [
+   "Proposer un rachat partiel plutôt que total et justifier par l'antériorité",
+   "Poser la formule de prorata pour isoler la part imposable",
+   "Distinguer les deux étages : 12,8 % d'impôt sur le revenu et 17,2 % de prélèvements sociaux",
+   "Annoncer le montant net perçu, et non un taux",
+   "Mentionner l'échéance des huit ans et chiffrer ce qu'un report apporterait"
+  ],
+  "minlen": 120,
+  "rf": "CGI art. 125-0 A et 200 A · BOFiP BOI-RPPM-RCM-20-10-20-50"
+ },
+ {
+  "th": "M3",
+  "en": "Un couple soumis à imposition commune rachète sur un contrat de onze ans ; la part imposable ressort à 12 400 €, et les versements sont restés sous le seuil. Quel est le montant total prélevé ?",
+  "op": [
+   "3 720 €",
+   "930 €",
+   "2 132,80 €",
+   "2 372,80 €"
+  ],
+  "c": 3,
+  "ex": "Deux calculs distincts. L'impôt sur le revenu porte sur 12 400 − 9 200 = 3 200 €, taxés à 7,5 %, soit 240 €. Les prélèvements sociaux portent sur la totalité des 12 400 €, soit 2 132,80 €. Total 2 372,80 €.",
+  "rf": "CGI art. 125-0 A, I · CSS art. L. 136-7",
+  "pc": "av_taux_reduit, epargne_ps_taux_assurance_vie"
+ },
+ {
+  "th": "M3",
+  "en": "Sur cette même opération, combien l'abattement annuel a-t-il fait économiser au foyer ?",
+  "op": [
+   "1 582,40 €",
+   "690 €",
+   "2 372,80 €",
+   "9 200 €"
+  ],
+  "c": 1,
+  "ex": "L'abattement soustrait 9 200 € de la base d'impôt sur le revenu, taxée à 7,5 % : l'économie vaut 690 €. Elle ne porte que sur l'impôt sur le revenu — appliquer l'abattement aux prélèvements sociaux serait l'erreur classique.",
+  "rf": "CGI art. 125-0 A, I"
+ },
+ {
+  "th": "M3",
+  "en": "Une cliente seule a versé 200 000 € au total, tous contrats confondus, tous de plus de huit ans. Après abattement, sa base d'impôt sur le revenu s'élève à 10 000 €. Quel impôt sur le revenu doit-elle ?",
+  "op": [
+   "1 280 €",
+   "750 €",
+   "882,50 €",
+   "1 025 €"
+  ],
+  "c": 2,
+  "ex": "Le rapport 150 000 / 200 000 partage la base : 75 % à 7,5 %, soit 562,50 € sur 7 500 €, et 25 % à 12,8 %, soit 320 € sur 2 500 €. Total 882,50 €. Le dépassement du seuil ne fait pas perdre le taux réduit, il le limite.",
+  "rf": "CGI art. 200 A, 1, B, 2°",
+  "pc": "av_taux_reduit, av_taux_pfu_ir"
+ },
+ {
+  "th": "M3",
+  "en": "Que change le cap des huit ans ?",
+  "multi": true,
+  "op": [
+   "Il ouvre un abattement annuel sur les plus-values",
+   "Il abaisse le taux d'impôt sur le revenu sous le seuil de versements",
+   "Il réduit les prélèvements sociaux",
+   "Il rend les fonds indisponibles jusqu'à la clôture"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "ex": "Deux effets, qui se cumulent : l'abattement et le taux réduit. Les prélèvements sociaux ne bougent pas, et rien n'est jamais bloqué — les huit ans ouvrent un avantage, ils n'imposent pas une contrainte.",
+  "rf": "CGI art. 125-0 A · CGI art. 200 A"
+ },
+ {
+  "th": "M3",
+  "ouverte": true,
+  "en": "Une cliente célibataire souhaite retirer 14 000 € au mois de décembre. Son contrat a dix ans : 40 000 € de primes versées, valeur actuelle 55 000 €. Quel conseil de calendrier lui donnez-vous, et sur quoi le fondez-vous ?",
+  "modele": "La part imposable du retrait s'élève à environ 3 818 €, soit 14 000 multiplié par le rapport de 15 000 € de gains à 55 000 € de valeur. L'abattement annuel d'une personne seule étant de 4 600 €, cette part est intégralement absorbée : aucun impôt sur le revenu n'est dû, et seuls les prélèvements sociaux de 17,2 % restent à payer, soit environ 657 €. Le conseil de calendrier tient donc en une phrase : il n'y a pas lieu de fractionner ici, l'abattement suffit. En revanche, la question se poserait pour un montant supérieur : l'abattement se rechargeant chaque année civile, scinder le retrait de part et d'autre du 31 décembre permettrait de l'utiliser deux fois. Il faut aussi vérifier qu'aucun rachat n'a déjà été effectué cette année, faute de quoi l'abattement serait déjà consommé.",
+  "grille": [
+   "Calculer la part imposable par la formule de prorata",
+   "Comparer cette part à l'abattement de 4 600 € d'une personne seule",
+   "Conclure que l'impôt sur le revenu est nul dans ce cas précis",
+   "Rappeler que les prélèvements sociaux restent dus sur la totalité des gains",
+   "Expliquer le levier du fractionnement sur deux années civiles et sa limite ici"
+  ],
+  "minlen": 120,
+  "rf": "CGI art. 125-0 A, I · CSS art. L. 136-7"
+ },
+ {
+  "th": "M4",
+  "en": "Un contrat vaut 500 000 € au décès, alimenté exclusivement avant les 70 ans de l'assuré. Quatre bénéficiaires sont désignés à parts égales. Quels droits sont dus ?",
+  "op": [
+   "100 000 €",
+   "69 000 €",
+   "25 000 €",
+   "Aucun droit"
+  ],
+  "c": 3,
+  "ex": "Chaque bénéficiaire reçoit 125 000 €, montant inférieur à l'abattement de 152 500 € qui lui est propre. L'abattement de l'article 990 I se multiplie par bénéficiaire désigné : c'est le levier de la clause bénéficiaire.",
+  "rf": "CGI art. 990 I"
+ },
+ {
+  "th": "M4",
+  "en": "Un assuré a versé 90 000 € après ses 70 ans ; le contrat vaut 120 000 € au décès. Trois enfants sont désignés, leurs abattements personnels de succession étant intacts. Quels droits sont dus ?",
+  "op": [
+   "5 967 €",
+   "Aucun droit",
+   "18 000 €",
+   "11 900 €"
+  ],
+  "c": 1,
+  "ex": "Seules les primes entrent dans l'assiette du 757 B : 90 000 €, dont on retire l'abattement global de 30 500 €, soit 59 500 € répartis entre trois enfants, environ 19 833 € chacun. Chaque part reste très en deçà de l'abattement personnel de 100 000 €. Les 30 000 € d'intérêts sont exonérés.",
+  "rf": "CGI art. 757 B · CGI art. 779"
+ },
+ {
+  "th": "M4",
+  "en": "Un contrat a reçu 200 000 € avant 70 ans et 50 000 € après. Il vaut 300 000 € au décès. Quelle est l'assiette relevant de l'article 990 I ?",
+  "op": [
+   "200 000 €",
+   "300 000 €",
+   "240 000 €",
+   "250 000 €"
+  ],
+  "c": 2,
+  "ex": "Chaque prime suit le régime de sa date de versement. Le prorata des primes versées avant 70 ans vaut 200 000 / 250 000, soit 80 %, appliqué à la valeur au décès : 300 000 × 80 % = 240 000 €. Les 50 000 € restants relèvent du 757 B.",
+  "rf": "CGI art. 990 I · CGI art. 757 B"
+ },
+ {
+  "th": "M4",
+  "en": "Qui est exonéré de tout droit sur les capitaux d'assurance vie ?",
+  "multi": true,
+  "op": [
+   "Le conjoint survivant",
+   "Le partenaire lié par un PACS",
+   "Les enfants de moins de vingt-cinq ans",
+   "Le concubin notoire"
+  ],
+  "c": [
+   0,
+   1
+  ],
+  "ex": "L'exonération issue de la loi TEPA vise le conjoint survivant et le partenaire de PACS, sans plafond et quel que soit le régime applicable. Les enfants relèvent des abattements de droit commun, et le concubin ne bénéficie d'aucune faveur.",
+  "rf": "CGI art. 796-0 bis · loi TEPA du 21 août 2007"
+ },
+ {
+  "th": "M4",
+  "ouverte": true,
+  "en": "Un client de 68 ans envisage de verser 150 000 € sur son contrat et vous demande s'il doit « se dépêcher avant ses 70 ans ». Que lui répondez-vous, et de quelles informations avez-vous besoin avant de conclure ?",
+  "modele": "La réponse générale est oui : les versements réalisés avant 70 ans relèvent de l'article 990 I, dont l'assiette comprend le capital et les intérêts mais qui ouvre un abattement de 152 500 € par bénéficiaire désigné, alors que les versements postérieurs relèvent du 757 B et de son abattement global de 30 500 €. Mais l'écart réel dépend de la situation d'ensemble. Il faut connaître le nombre de bénéficiaires désignés, puisque l'abattement du 990 I se multiplie par bénéficiaire, et surtout ce que le client laissera par ailleurs : après l'abattement de 30 500 €, la part de chaque bénéficiaire s'impute sur son abattement personnel de succession de 100 000 €, commun à l'ensemble des biens transmis. Si cet abattement est encore intact, les deux régimes peuvent aboutir au même résultat ; s'il est déjà consommé par une résidence principale ou une donation de moins de quinze ans, l'écart se chiffre en dizaines de milliers d'euros. Il faut donc reprendre l'ensemble du patrimoine et la clause bénéficiaire avant d'arrêter une date, sans transformer une urgence de calendrier en pression commerciale.",
+  "grille": [
+   "Confirmer que le versement avant 70 ans est en général plus favorable",
+   "Opposer les deux assiettes et les deux abattements, 152 500 € par bénéficiaire contre 30 500 € global",
+   "Demander le nombre de bénéficiaires désignés",
+   "Demander la composition du patrimoine et l'état de l'abattement personnel de succession",
+   "Conclure que l'écart peut aller de zéro à un montant très élevé, et ne pas presser le client"
+  ],
+  "minlen": 140,
+  "rf": "CGI art. 990 I · CGI art. 757 B · CGI art. 779"
+ },
+ {
+  "th": "M5",
+  "en": "Un client dispose de 25 000 € à placer sur un horizon de dix ans. Son Livret A est plein, son LDDS porte 4 000 €, il n'est pas éligible au LEP. Comment répartir ?",
+  "op": [
+   "8 000 € pour compléter le LDDS, puis 17 000 € en assurance vie",
+   "25 000 € en assurance vie, les livrets ne rapportant rien",
+   "12 000 € sur le LDDS, puis 13 000 € en assurance vie",
+   "25 000 € sur un livret bancaire, plus souple"
+  ],
+  "c": 0,
+  "ex": "La marge du LDDS est de 12 000 − 4 000 = 8 000 €. On remplit d'abord ce qui est exonéré et disponible, puis on oriente le solde vers le support adapté à l'horizon.",
+  "rf": "Service Public — LDDS",
+  "pc": "ldds_plafond"
+ },
+ {
+  "th": "M5",
+  "en": "Un livret bancaire affiche 3 % brut pendant six mois, puis 1 % brut. Quel est le taux net de la période promotionnelle ?",
+  "op": [
+   "3 %",
+   "0,69 %",
+   "1,5 %",
+   "2,06 %"
+  ],
+  "c": 3,
+  "ex": "Les livrets bancaires ne sont pas des livrets réglementés : leurs intérêts supportent le prélèvement forfaitaire unique à 31,4 % depuis le 1er janvier 2026 : 12,8 % d'impôt et 18,6 % de prélèvements sociaux — l'assurance vie, elle, reste à 30 %. 3 % × 0,686 ≈ 2,06 % net, et seulement pendant six mois.",
+  "rf": "CGI art. 200 A · LFSS 2026 (loi n° 2025-1403), art. 12"
+ },
+ {
+  "th": "M5",
+  "en": "Un client de trente ans, sans aucune épargne de précaution, souhaite placer la totalité de ses économies sur une assurance vie. Que lui dites-vous ?",
+  "op": [
+   "C'est le bon choix : l'assurance vie est disponible à tout moment",
+   "Constituons d'abord une réserve disponible sur les livrets, puis ouvrons le contrat avec le solde",
+   "L'assurance vie est réservée aux clients de plus de quarante ans",
+   "Il faut tout placer sur des livrets, l'assurance vie ne se justifiant qu'après cinquante ans"
+  ],
+  "c": 1,
+  "ex": "L'assurance vie est bien disponible, mais un rachat avant huit ans est fiscalisé à 30 %. Placer une épargne de précaution sur un contrat revient à en fiscaliser l'usage. Rien n'empêche en revanche d'ouvrir le contrat avec le solde pour prendre date.",
+  "rf": "CGI art. 125-0 A"
+ },
+ {
+  "th": "M5",
+  "en": "Qu'apporte l'assurance vie qu'un livret réglementé n'apportera jamais ?",
+  "multi": true,
+  "op": [
+   "Une antériorité fiscale qui court dès l'ouverture du contrat",
+   "La transmission des capitaux hors succession, aux bénéficiaires désignés",
+   "L'absence de plafond de versement",
+   "Une exonération totale des gains, quelle que soit la durée"
+  ],
+  "c": [
+   0,
+   1,
+   2
+  ],
+  "ex": "Les gains d'une assurance vie ne sont jamais totalement exonérés : ce sont ceux des livrets réglementés qui le sont. L'assurance vie apporte le temps, la transmission et l'absence de plafond.",
+  "rf": "CGI art. 125-0 A · CGI art. 990 I · code des assurances art. L. 132-12"
+ },
+ {
+  "th": "M5",
+  "ouverte": true,
+  "en": "Un client de 45 ans, marié, deux enfants, vient de recevoir 60 000 €. Son Livret A et son LDDS sont pleins, il n'est pas éligible au LEP et n'a aucune assurance vie. Son horizon est d'une quinzaine d'années. Construisez votre proposition et l'argumentaire que vous lui tiendrez.",
+  "modele": "Les livrets réglementés étant pleins et le LEP hors de portée, il n'existe plus de support exonéré disponible : la totalité des 60 000 € a vocation à rejoindre une assurance vie, sous réserve de vérifier avec lui le niveau de réserve disponible dont il souhaite disposer et qui reste sur ses livrets. L'argumentaire tient en trois points. D'abord la prise de date : le compteur des huit ans démarre à l'ouverture, et à quinze ans d'horizon il bénéficiera de l'abattement annuel de 9 200 € de son foyer et du taux réduit de 7,5 %. Ensuite le choix des supports : à cet horizon, une part d'unités de compte aux côtés du fonds en euros est cohérente, à calibrer selon sa tolérance au risque. Enfin la clause bénéficiaire, à rédiger dès l'ouverture : à 45 ans, tous ses versements relèveront de l'article 990 I, et désigner ses deux enfants ouvre 305 000 € d'abattement à terme. Il faut lui présenter ces trois points comme trois décisions distinctes, et non comme un produit unique.",
+  "grille": [
+   "Constater qu'aucun support exonéré n'est disponible et vérifier le niveau de précaution souhaité",
+   "Proposer l'assurance vie et justifier par l'horizon de quinze ans",
+   "Expliquer la prise de date et l'avantage fiscal ouvert après huit ans",
+   "Aborder la répartition des supports en fonction de l'horizon et du risque accepté",
+   "Traiter la clause bénéficiaire et chiffrer l'abattement de 152 500 € par enfant"
+  ],
+  "minlen": 140,
+  "rf": "CGI art. 125-0 A · CGI art. 200 A · CGI art. 990 I"
+ }
+];
+const SEUIL = 70;
+const rep = Q.map(()=>null);
+let valide = false;
+
+function rendre(){
+ document.getElementById('questions').innerHTML = Q.map((q,i)=>`
+  <div class="qbloc" id="q${i}">
+   <span class="qnum">Question ${i+1} / ${Q.length}</span><span class="qth">${THEMES[q.th]}</span>
+   <div class="qen">${q.en}</div>
+   ${q.multi?'<div class="multi">Plusieurs réponses attendues — la question est juste seulement si la sélection est exactement la bonne.</div>':''}
+   ${q.ouverte
+     ? `<div class="multi">Question rédigée — ${q.minlen} caractères au minimum. Elle n'est pas notée automatiquement : votre réponse est reportée au bilan, avec la réponse modèle.</div>
+        <textarea class="redac" id="t${i}" rows="6" placeholder="Rédigez votre réponse…"></textarea>
+        <div class="cpt" id="cpt${i}">0 caractère</div>`
+     : q.op.map((o,j)=>`
+     <label class="opt" id="o${i}_${j}">
+      <input type="${q.multi?'checkbox':'radio'}" name="q${i}" value="${j}"> ${o}
+     </label>`).join('')}
+   <div class="corr" id="c${i}"></div>
+  </div>`).join('');
+
+ Q.forEach((q,i)=>{
+   if(q.ouverte){ document.getElementById('t'+i).addEventListener('input',()=>saisie(i)); }
+   else q.op.forEach((o,j)=>document.getElementById('o'+i+'_'+j).addEventListener('change',()=>saisie(i)));
+ });
+}
+
+function saisie(i){
+ if(valide) return;
+ const q = Q[i];
+ if(q.ouverte){
+   const t = document.getElementById('t'+i).value.trim();
+   document.getElementById('cpt'+i).textContent = t.length + (t.length>1?' caractères':' caractère')
+     + (t.length < q.minlen ? ' — encore ' + (q.minlen - t.length) : ' — longueur suffisante');
+   rep[i] = t.length >= q.minlen ? t : null;
+   avancement(); return;
+ }
+ const coches = [...document.querySelectorAll('input[name="q'+i+'"]')]
+   .map((el,j)=>el.checked?j:-1).filter(j=>j>=0);
+ rep[i] = q.multi ? (coches.length?coches:null) : (coches.length?coches[0]:null);
+ q.op.forEach((o,j)=>document.getElementById('o'+i+'_'+j)
+   .classList.toggle('sel', coches.includes(j)));
+ avancement();
+}
+
+function avancement(){
+ const faites = rep.filter(r=>r!==null).length;
+ document.getElementById('jauge').style.width = Math.round(faites/Q.length*100)+'%';
+ document.getElementById('compteur').textContent =
+   faites + (faites>1?' questions traitées':' question traitée') + ' sur ' + Q.length;
+ const b = document.getElementById('valider');
+ b.disabled = faites < Q.length;
+ document.getElementById('etatBtn').textContent = b.disabled
+   ? 'Répondez aux ' + Q.length + ' questions pour pouvoir valider.'
+   : 'Vous pouvez valider. Vos réponses seront alors figées.';
+}
+
+const AUTO = Q.map((q,i)=>i).filter(i=>!Q[i].ouverte);
+
+function juste(i){
+ const q = Q[i], r = rep[i];
+ if(q.ouverte || r===null) return false;
+ if(!q.multi) return r === q.c;
+ const a = [...r].sort().join(','), b = [...q.c].sort().join(',');
+ return a === b;
+}
+
+function libelle(i){
+ const q = Q[i], r = rep[i];
+ if(r===null) return "aucune réponse";
+ if(q.ouverte) return r;
+ return q.multi ? r.map(j=>q.op[j]).join(' + ') : q.op[r];
+}
+function attendu(i){
+ const q = Q[i];
+ return q.multi ? q.c.map(j=>q.op[j]).join(' + ') : q.op[q.c];
+}
+
+function corriger(){
+ valide = true;
+ document.querySelectorAll('.opt input').forEach(el=>el.disabled=true);
+ document.querySelectorAll('.redac').forEach(el=>el.disabled=true);
+ document.querySelectorAll('.opt').forEach(el=>el.classList.add('verrou'));
+ Q.forEach((q,i)=>{
+  if(q.ouverte){
+   const c = document.getElementById('c'+i);
+   c.className = 'corr on';
+   c.innerHTML = '<div class="enc ci"><span class="t">CORRIGÉE PAR LE FORMATEUR</span>'
+     + '<b>Réponse modèle.</b> ' + q.modele
+     + '<br><br><b>Grille en 5 points.</b><ul style="margin:6px 0 0 18px">'
+     + q.grille.map(p=>'<li>'+p+'</li>').join('') + '</ul>'
+     + '<br><i style="font-size:13px;color:var(--gris-moyen)">' + q.rf + '</i></div>';
+   return;
+  }
+  const ok = juste(i);
+  const bonnes = q.multi ? q.c : [q.c];
+  q.op.forEach((o,j)=>{
+    const el = document.getElementById('o'+i+'_'+j);
+    el.classList.remove('sel');
+    if(bonnes.includes(j)) el.classList.add('bonne');
+    const choisi = q.multi ? rep[i].includes(j) : rep[i]===j;
+    if(choisi && !bonnes.includes(j)) el.classList.add('mauvaise');
+  });
+  const c = document.getElementById('c'+i);
+  c.className = 'corr on';
+  c.innerHTML = `<div class="enc ${ok?'':'al'}"><span class="t">${ok?'✓ RÉPONSE JUSTE':'✗ RÉPONSE ATTENDUE : '+attendu(i)}</span>${q.ex}<br><i style="font-size:13px;color:var(--gris-moyen)">${q.rf}</i></div>`;
+ });
+
+ const score = AUTO.reduce((s,i)=>s+(juste(i)?1:0),0);
+ const NB = AUTO.length;
+ const pct = Math.round(score/NB*100);
+ const reussi = pct >= SEUIL;
+
+ const parTheme = {};
+ Object.keys(THEMES).forEach(t=>parTheme[t]={n:0,ok:0});
+ AUTO.forEach(i=>{ parTheme[Q[i].th].n++; if(juste(i)) parTheme[Q[i].th].ok++; });
+ Object.keys(parTheme).forEach(t=>{ if(parTheme[t].n===0) delete parTheme[t]; });
+
+ document.getElementById('resultat').innerHTML = `
+  <h2><span class="num">·</span>Votre résultat</h2>
+  <div class="score"><span class="gros">${score} / ${NB}</span>
+   <span class="lib">${pct} % — seuil de réussite fixé à ${SEUIL} %${Q.length>NB ? ' · '+(Q.length-NB)+' question(s) rédigée(s) corrigée(s) par le formateur' : ''}</span></div>
+  <div class="carte">
+   <div class="enc ${reussi?'':'ci'}"><span class="t">${reussi?'SEUIL ATTEINT':'SEUIL NON ATTEINT'}</span>${
+     reussi
+     ? "Le module 2 est validé. La formule de prorata, le choix du régime et les cas d'exonération sont acquis : vous pouvez passer au module 3, consacré aux avantages qui s'ouvrent après huit ans."
+     : "Reprenez la fiche mémo du module, en particulier les thèmes où le score est le plus bas, puis refaites l'exercice des trois dossiers avant de repasser ce QCM."}</div>
+   <table><thead><tr><th>Thème</th><th>Résultat</th></tr></thead><tbody>
+   ${Object.keys(parTheme).map(t=>`<tr><td>${THEMES[t]}</td><td class="n">${parTheme[t].ok} / ${parTheme[t].n}</td></tr>`).join('')}
+   <tr class="tot"><td>Total</td><td class="n">${score} / ${NB}</td></tr>
+   </tbody></table>
+   <div class="barre">
+    <button class="btn sec" id="retelecharger">⬇ Télécharger à nouveau le bilan</button>
+    <button class="btn sec" id="refaire">↻ Refaire le QCM pour m'entraîner</button>
+   </div>
+   <p style="font-size:12.5px;color:var(--gris-moyen);font-style:italic">Le bilan a été téléchargé automatiquement à la validation. Un nouveau passage ne remplace pas ce bilan : il ne sert qu'à l'entraînement.</p>
+  </div>`;
+
+ document.getElementById('valider').style.display='none';
+ document.getElementById('etatBtn').textContent = 'QCM validé — réponses figées.';
+ document.getElementById('retelecharger').addEventListener('click',()=>bilanHtml(score,pct,reussi,parTheme,NB));
+ document.getElementById('refaire').addEventListener('click',()=>location.reload());
+ bilanHtml(score,pct,reussi,parTheme,NB);
+ document.getElementById('resultat').scrollIntoView?.({behavior:'smooth',block:'start'});
+}
+
+function bilanHtml(score,pct,reussi,parTheme,NB){
+ const d = new Date();
+ const dd = d.toLocaleDateString('fr-FR') + ' à ' + d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
+ const doc = `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8">
+<title>Bilan — ${TITRE_BILAN}</title>
+<style>
+body{font-family:Nunito,Segoe UI,Arial,sans-serif;background:#FAF6F8;color:#3C3C3C;margin:0;line-height:1.6}
+.w{max-width:860px;margin:0 auto;padding:0 18px 50px}
+header{background:#5E1349;color:#fff;padding:20px 0;border-bottom:4px solid #C77BAA}
+h1{font-family:Georgia,serif;font-size:24px;margin:6px 0}
+h2{font-family:Georgia,serif;font-size:19px;color:#5E1349;border-bottom:2px solid #E8DCE5;padding-bottom:7px;margin-top:30px}
+.k{font-size:12px;letter-spacing:.13em;text-transform:uppercase;color:#EAD3E3}
+.sc{background:#5E1349;color:#fff;border-radius:10px;padding:16px 20px;margin:16px 0;font-family:Georgia,serif;font-size:26px}
+.sc small{font-family:Nunito,Arial,sans-serif;font-size:14px;color:#EAD3E3;display:block}
+table{width:100%;border-collapse:collapse;background:#fff;margin:12px 0;font-size:14.5px}
+th,td{border:1px solid #E8DCE5;padding:8px 11px;text-align:left}
+thead th{background:#F4E6EE;color:#5E1349}
+.q{background:#fff;border:1px solid #E8DCE5;border-left:5px solid #2F7A4F;border-radius:8px;padding:13px 16px;margin:12px 0}
+.q.ko{border-left-color:#B23B3B}
+.q b{color:#283C28}
+.et{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:#2F7A4F}
+.q.ko .et{color:#B23B3B}
+footer{text-align:center;font-size:12.5px;color:#8A7A85;border-top:1px solid #E8DCE5;margin-top:36px;padding-top:18px}
+@media print{body{background:#fff}}
+</style></head><body>
+<header><div class="w"><div class="k">${BANDEAU}</div>
+<h1>${TITRE_BILAN}</h1>
+<div class="k">Passage du ${dd}</div>
+${IDENT.actif ? '<div class="k">'+IDENT.prenom+' '+IDENT.nom+'</div>' : ''}</div></header><div class="w">
+<div class="sc">${score} / ${NB}<small>${pct} % — seuil de réussite ${SEUIL} % — ${reussi?'seuil atteint':'seuil non atteint'}</small></div>
+<h2>Résultat par thème</h2>
+<table><thead><tr><th>Thème</th><th>Résultat</th></tr></thead><tbody>
+${Object.keys(parTheme).map(t=>`<tr><td>${THEMES[t]}</td><td>${parTheme[t].ok} / ${parTheme[t].n}</td></tr>`).join('')}
+</tbody></table>
+<h2>Détail des réponses</h2>
+${Q.map((q,i)=>q.ouverte
+? `<div class="q op"><div class="et">Question ${i+1} — ${THEMES[q.th]} — à corriger par le formateur</div>
+<p><b>${q.en}</b></p><p>Réponse rédigée :</p><p style="white-space:pre-wrap">${libelle(i)}</p>
+<p><b>Réponse modèle.</b> ${q.modele}</p>
+<p><b>Grille en 5 points.</b></p><ul>${q.grille.map(p=>'<li>'+p+'</li>').join('')}</ul>
+<p style="color:#8A7A85;font-size:13px">${q.rf}</p></div>`
+: `<div class="q ${juste(i)?'':'ko'}">
+<div class="et">Question ${i+1} — ${THEMES[q.th]} — ${juste(i)?'juste':'erreur'}</div>
+<p><b>${q.en}</b></p>
+<p>Votre réponse : ${libelle(i)}</p>
+${juste(i)?'':'<p>Réponse attendue : <b>'+attendu(i)+'</b></p>'}
+<p>${q.ex}</p><p style="color:#8A7A85;font-size:13px">${q.rf}</p></div>`).join('')}
+<footer>TMK Performances - N° Siret : 49841924100027 - Code NAF : 8559A</footer>
+</div></body></html>`;
+ const b = new Blob([doc],{type:'text/html;charset=utf-8'});
+ const a = document.createElement('a');
+ a.href = URL.createObjectURL(b);
+ a.download = 'Bilan_QCM_' + CODE + (IDENT.actif ? '_' + IDENT.nom.replace(/[^A-Za-zÀ-ÿ-]/g,'') : '') + '_' + d.toISOString().slice(0,10) + '.html';
+ document.body.appendChild(a); a.click(); document.body.removeChild(a);
+ setTimeout(()=>URL.revokeObjectURL(a.href), 2000);
+}
+
+document.getElementById('valider').addEventListener('click',()=>{
+ if(rep.filter(r=>r!==null).length < Q.length) return;
+ corriger();
+});
+
+rendre(); avancement();
+
+
+/* ---------- écran d'identité : 360Learning oui, LMS non ----------
+   Le portail du LMS connaît déjà le stagiaire par sa session : l'écran y
+   ferait doublon. Il est donc sauté lorsque l'URL porte ?lms=1, valeur
+   ajoutée au media_url dans la matrice. Partout ailleurs — 360Learning,
+   ouverture directe — l'écran s'affiche et son identité est reportée
+   dans le bilan téléchargé. */
+const IDENT = {actif:false, nom:'', prenom:''};
+
+function contexteLms(){
+  const p = new URLSearchParams(window.location.search);
+  return p.get('lms') === '1' || p.get('contexte') === 'lms';
+}
+
+function ecranIdentite(){
+  if(contexteLms()) return;
+  const v = document.createElement('div');
+  v.id = 'voile';
+  v.innerHTML = `
+   <div class="ident">
+    <div class="qnum">Avant de commencer</div>
+    <div class="qen">Identifiez-vous</div>
+    <p style="font-size:14.5px;color:var(--gris-moyen);margin:0 0 14px">
+     Votre nom et votre prénom figureront sur le bilan que vous téléchargerez à la fin.</p>
+    <div class="champ"><span class="lb">Nom</span><input class="num" id="idNom" style="text-align:left"></div>
+    <div class="champ"><span class="lb">Prénom</span><input class="num" id="idPrenom" style="text-align:left"></div>
+    <div class="barre"><button class="btn" id="idOk">Commencer le QCM</button>
+     <span id="idErr" class="verdict ko"></span></div>
+   </div>`;
+  document.body.appendChild(v);
+  const valider = () => {
+    const n = document.getElementById('idNom').value.trim();
+    const p = document.getElementById('idPrenom').value.trim();
+    if(n.length < 2 || p.length < 2){
+      document.getElementById('idErr').textContent = 'Renseignez votre nom et votre prénom.'; return; }
+    IDENT.actif = true; IDENT.nom = n; IDENT.prenom = p;
+    v.remove();
+  };
+  document.getElementById('idOk').addEventListener('click', valider);
+  v.addEventListener('keydown', e => { if(e.key === 'Enter') valider(); });
+  document.getElementById('idNom').focus();
+}
+
+ecranIdentite();
+
+</script>
+</body></html>
